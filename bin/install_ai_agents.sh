@@ -25,7 +25,10 @@ rtk init -g --gemini --auto-patch                                  # Gemini
 # caveman - token-efficient skills/prompt compression
 npm install -g --allow-scripts=$npm_allow_scripts @juliusbrussee/caveman-code
 npx -y skills add JuliusBrussee/caveman -a codex                   # Codex
-gemini extensions install --consent https://github.com/JuliusBrussee/caveman # Gemini
+# Gemini, its integrity key goes to an encrypted file, the system keyring can block it for minutes on a new system
+if ! gemini extensions list 2>&1 | grep -q caveman; then # the list is printed to stderr
+  GEMINI_FORCE_FILE_STORAGE=true gemini extensions install --consent https://github.com/JuliusBrussee/caveman
+fi
 
 ### Agent workflow
 # workmux - git worktrees + tmux windows for running agents in parallel

@@ -36,8 +36,13 @@ echo 'Or link dotfiles/system/autostart/scale-up.desktop to ~/.config/autostart 
 echo "3) Bind rescale() and repeat() functions to shortcuts in Settings -> Keyboard -> Keyboard Shortcuts -> Custom Shortcuts (use original commands, not functions themselves)"
 echo "Newer Mint should have it in settings - Settings -> Display -> Settings -> Enable Fractional Scaling (experimental)"
 echo "4) Reboot again :)"
+echo "5) Copy the main SSH key (or create a new one with add_ssh.sh, add it to GitHub)"
+echo "6) Optionally set up frogswamp home server management:"
+echo "Copy the frogswamp SSH key to ~/.ssh/frogswamp_ed25519 (and .pub) and the age key to ~/.config/sops/age/keys.txt,"
+echo "then run bootstrap_frogswamp.sh"
+echo "Without the keys the script generates new ones, you can still replace them with the old ones after it finishes"
 echo
-echo "Also you can manually run add_ssh.sh and enable_snap.sh when needed."
+echo "Also you can manually run enable_snap.sh when needed."
 echo "Run secret-decrypt after bootstrap_frogswamp.sh puts the age key in place."
 echo
 

@@ -7,6 +7,18 @@
 set -euo pipefail
 
 repo_root="${1:-$HOME/frogswamp}"
+
+# HTTPS is a fallback for when the SSH key is not added to GitHub yet, the remote is still set to SSH
+if [ ! -d "$repo_root/.git" ]; then
+  ssh_url="git@github.com:ARtoriouSs/frogswamp.git"
+  # BatchMode makes SSH fail at once instead of asking for a passphrase or a password
+  if ! GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new" git clone "$ssh_url" "$repo_root"; then
+    echo "Couldn't clone over SSH, trying HTTPS" >&2
+    git clone https://github.com/ARtoriouSs/frogswamp.git "$repo_root"
+    git -C "$repo_root" remote set-url origin "$ssh_url"
+  fi
+fi
+
 url="https://raw.githubusercontent.com/ARtoriouSs/frogswamp/master/scripts/bootstrap-local.sh"
 local_copy="$repo_root/scripts/bootstrap-local.sh"
 
