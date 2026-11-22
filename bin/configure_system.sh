@@ -9,12 +9,37 @@ curl -fLo ~/.local/share/fonts/DroidSansMNerdFont-Regular.otf https://github.com
 
 fc-cache -f -v # update fonts cache
 
-# nvim status line arrows and icons need a Nerd Font in the terminal
+### terminal profile
 if gsettings list-schemas | grep -x org.gnome.Terminal.ProfilesList > /dev/null; then
   terminal_profile=$(gsettings get org.gnome.Terminal.ProfilesList default | tr -d "'")
   profile_path="org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$terminal_profile/"
+
+  # nvim status line arrows and icons need a Nerd Font
   gsettings set "$profile_path" use-system-font false
   gsettings set "$profile_path" font 'DroidSansM Nerd Font 12'
+
+  gsettings set "$profile_path" login-shell true
+  gsettings set "$profile_path" use-custom-command true
+  gsettings set "$profile_path" custom-command 'zsh -l'
+
+  # bigger than any screen, so the window opens maximized
+  gsettings set "$profile_path" default-size-columns 400
+  gsettings set "$profile_path" default-size-rows 120
+fi
+
+### app shortcuts (Cinnamon)
+if gsettings list-schemas | grep -x org.cinnamon.desktop.keybindings > /dev/null; then
+  add_shortcut() { # id, name, command, binding
+    local path="org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/$1/"
+    gsettings set "$path" name "$2"
+    gsettings set "$path" command "$3"
+    gsettings set "$path" binding "['$4']"
+  }
+  add_shortcut custom0 slack slack '<Primary><Alt>a'
+  add_shortcut custom1 telegram telegram-desktop '<Primary><Alt>x'
+  add_shortcut custom2 chrome google-chrome '<Primary><Alt>c'
+  add_shortcut custom3 Insomnia insomnia '<Primary><Alt>i'
+  gsettings set org.cinnamon.desktop.keybindings custom-list "['custom0', 'custom1', 'custom2', 'custom3']"
 fi
 
 ### keyboard repeat delay and speed
