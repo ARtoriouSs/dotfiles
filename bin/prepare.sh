@@ -35,14 +35,12 @@ echo "Edit -> Prefeneces -> Profiles -> Command -> Check 'run command as a login
 echo "optionally add 'zsh -l' as a login command"
 echo "3) Make terminal run maximized by default:"
 echo "Edit -> Prefeneces -> Profiles -> Text -> Set default terminal size as 400 columns and 120 rows"
-echo "4) Enable fonts in terminal:"
-echo "Edit -> Preferences -> Profiles -> Text -> Custom font, search for Droid Sans Mono"
-echo "5) Enable fractional scaling in GNOME on start up (if running on a huge screen):"
+echo "4) Enable fractional scaling in GNOME on start up (if running on a huge screen):"
 echo 'Settings -> Startup Applications -> Add `xrandr --output DP-4 --scale 1.5x1.5` (replace DP-4 with your monitor listed in `xrandr --listmonitors`)'
 echo 'Or link dotfiles/system/autostart/scale-up.desktop to ~/.config/autostart (see configure_system.sh)'
-echo "6) Bind rescale() and repeat() functions to shortcuts in Settings -> Keyboard -> Keyboard Shortcuts -> Custom Shortcuts (use original commands, not functions themselves)"
+echo "5) Bind rescale() and repeat() functions to shortcuts in Settings -> Keyboard -> Keyboard Shortcuts -> Custom Shortcuts (use original commands, not functions themselves)"
 echo "Newer Mint should have it in settings - Settings -> Display -> Settings -> Enable Fractional Scaling (experimental)"
-echo "7) Reboot again :)"
+echo "6) Reboot again :)"
 echo
 echo "Also you can manually run add_ssh.sh and enable_snap.sh when needed."
 echo "Run secret-decrypt after bootstrap_frogswamp.sh puts the age key in place."

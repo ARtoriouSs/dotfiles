@@ -9,9 +9,13 @@ curl -fLo ~/.local/share/fonts/DroidSansMNerdFont-Regular.otf https://github.com
 
 fc-cache -f -v # update fonts cache
 
-echo "Fonts were installed, enable it in terminal preferences:"
-echo "Edit -> Preferences -> Text -> Custom font"
-echo "Search for Droid Sans Mono"
+# nvim status line arrows and icons need a Nerd Font in the terminal
+if gsettings list-schemas | grep -x org.gnome.Terminal.ProfilesList > /dev/null; then
+  terminal_profile=$(gsettings get org.gnome.Terminal.ProfilesList default | tr -d "'")
+  profile_path="org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$terminal_profile/"
+  gsettings set "$profile_path" use-system-font false
+  gsettings set "$profile_path" font 'DroidSansM Nerd Font 12'
+fi
 
 ### keyboard repeat delay and speed
 # stored in dconf, so the desktop settings daemon applies them again after restart,
