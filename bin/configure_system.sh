@@ -52,5 +52,27 @@ for schema in org.cinnamon.desktop.peripherals.keyboard org.gnome.desktop.periph
   fi
 done
 
+### Left Alt + Left Shift changes the keyboard layout
+# right Alt is AltGr in the pl layout, so only the left one works here
+for schema in org.cinnamon.desktop.keybindings.wm org.gnome.desktop.wm.keybindings; do
+  if gsettings list-schemas | grep -x "$schema" > /dev/null; then
+    gsettings set "$schema" switch-input-source "['<Alt>Shift_L', 'XF86Keyboard']"
+  fi
+done
+
+### Caps Lock as an additional Esc, other keyboard options are kept
+for schema in org.cinnamon.desktop.input-sources org.gnome.desktop.input-sources; do
+  if gsettings list-schemas | grep -x "$schema" > /dev/null; then
+    xkb_options=$(gsettings get "$schema" xkb-options)
+    if [[ "$xkb_options" != *"'caps:escape'"* ]]; then
+      if [[ "$xkb_options" == *"[]" ]]; then # empty list is printed as "@as []"
+        gsettings set "$schema" xkb-options "['caps:escape']"
+      else
+        gsettings set "$schema" xkb-options "${xkb_options%]}, 'caps:escape']"
+      fi
+    fi
+  fi
+done
+
 ### display scaling for a big screen, link manually if needed (replace DP-0 with a monitor from `xrandr --listmonitors`):
 # mkdir -p ~/.config/autostart && ln -sf ~/dotfiles/system/autostart/scale-up.desktop ~/.config/autostart/scale-up.desktop
