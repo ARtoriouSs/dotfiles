@@ -53,10 +53,12 @@ for schema in org.cinnamon.desktop.peripherals.keyboard org.gnome.desktop.periph
 done
 
 ### Left Alt + Left Shift changes the keyboard layout
+# both press orders are bound, '<Alt>Shift_L' alone works only when Alt is pressed first
 # right Alt is AltGr in the pl layout, so only the left one works here
+# do not add an XKB grp: toggle for the same keys, it switches the layout a second time
 for schema in org.cinnamon.desktop.keybindings.wm org.gnome.desktop.wm.keybindings; do
   if gsettings list-schemas | grep -x "$schema" > /dev/null; then
-    gsettings set "$schema" switch-input-source "['<Alt>Shift_L', 'XF86Keyboard']"
+    gsettings set "$schema" switch-input-source "['<Alt>Shift_L', '<Shift>Alt_L', 'XF86Keyboard']"
   fi
 done
 
