@@ -18,8 +18,10 @@ curl -fsSL https://claude.ai/install.sh | bash
 
 ### Token-reduction tooling
 # rtk - Rust Token Killer: CLI proxy that compresses dev command output
-cargo install --git https://github.com/rtk-ai/rtk
-rtk init -g --auto-patch                                           # Claude Code hook (non-interactive)
+# the repo has two packages (rtk, rtk-proxy), so cargo needs the name
+cargo install --git https://github.com/rtk-ai/rtk rtk
+# rtk writes to CLAUDE_CONFIG_DIR when it is set, the profiles below link RTK.md from ~/.claude
+CLAUDE_CONFIG_DIR=~/.claude rtk init -g --auto-patch               # Claude Code hook (non-interactive)
 rtk init -g --codex --auto-patch                                   # Codex
 rtk init -g --gemini --auto-patch                                  # Gemini
 # caveman - token-efficient skills/prompt compression
