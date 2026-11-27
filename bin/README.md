@@ -25,6 +25,7 @@ Optional, run by hand when needed:
 | Script                                           | What it does                                                                 |
 |--------------------------------------------------|------------------------------------------------------------------------------|
 | [add_ssh.sh](add_ssh.sh)                         | Creates an ed25519 SSH key, adds it to the agent and copies the public key   |
+| [auth.sh](auth.sh)                               | Logs in to gh, glab, Copilot (nvim and CLI), both Claude profiles, Atlassian MCP, Codex and Gemini, asks before each one |
 | [enable_snap.sh](enable_snap.sh)                 | Enables snap, Linux Mint blocks it by default                                |
 | [disable_snap.sh](disable_snap.sh)               | Removes snap and blocks it again                                             |
 | [bootstrap_frogswamp.sh](bootstrap_frogswamp.sh) | Runs the frogswamp repo's bootstrap from GitHub to prepare this PC to manage the home server, safe to run again |

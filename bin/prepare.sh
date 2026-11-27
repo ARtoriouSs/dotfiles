@@ -44,6 +44,7 @@ echo "Without the keys the script generates new ones, you can still replace them
 echo
 echo "Also you can manually run enable_snap.sh when needed."
 echo "Run secret-decrypt after bootstrap_frogswamp.sh puts the age key in place."
+echo "Run auth.sh to log in to gh, glab, Copilot, Claude Code, Atlassian MCP, Codex and Gemini, it asks before each one."
 echo
 
 # show what is still missing, in a zsh login shell so the new environment and rc file are loaded
