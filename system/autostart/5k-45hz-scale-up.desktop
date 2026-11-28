@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Exec=sh -c '. "$HOME/dotfiles/system/locals.sh" 2>/dev/null; output="${MAIN_DISPLAY:-DP-0}"; xrandr --newmode "5120x2160_45" 556.875 5120 5284 5372 5500 2160 2168 2178 2250 +hsync +vsync; xrandr --addmode "$output" "5120x2160_45"; xrandr --output "$output" --mode "5120x2160_45" --scale 1.5x1.5'
+X-GNOME-Autostart-enabled=true
+NoDisplay=false
+Hidden=false
+Name=5k-45hz-scale-up
+Name[en_US]=5k-45hz-scale-up
+Comment=Run a 5120x2160 monitor at 45 Hz (HDMI 2.0 can't do 5K at 60 Hz) and scale interface to 150%
+Comment[en_US]=Run a 5120x2160 monitor at 45 Hz (HDMI 2.0 can't do 5K at 60 Hz) and scale interface to 150%
+X-GNOME-Autostart-Delay=2

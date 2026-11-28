@@ -78,3 +78,5 @@ done
 
 ### display scaling for a big screen, link manually if needed (set MAIN_DISPLAY in system/locals.sh, see `xrandr --listmonitors`):
 # mkdir -p ~/.config/autostart && ln -sf ~/dotfiles/system/autostart/scale-up.desktop ~/.config/autostart/scale-up.desktop
+# or, for a 5120x2160 monitor on HDMI 2.0 (no 5K at 60 Hz), switch it to 45 Hz and scale in one entry, link only one of the two:
+# mkdir -p ~/.config/autostart && ln -sf ~/dotfiles/system/autostart/5k-45hz-scale-up.desktop ~/.config/autostart/5k-45hz-scale-up.desktop
