@@ -23,6 +23,7 @@ alias cdd="cd ~/dotfiles"
 alias zprofile="$VISUAL ~/dotfiles/system/.zprofile"
 alias zshrc="$VISUAL ~/dotfiles/system/.zshrc"
 alias envs="$VISUAL ~/dotfiles/system/environment.sh"
+alias locals="$VISUAL ~/dotfiles/system/locals.sh"
 alias gitconfig="$VISUAL ~/dotfiles/git/.gitconfig"
 alias gitignore-global="$VISUAL ~/dotfiles/git/.gitignore.global"
 alias cdf="cd ~/frogswamp" # https://github.com/ARtoriouSs/frogswamp
