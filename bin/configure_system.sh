@@ -76,5 +76,5 @@ for schema in org.cinnamon.desktop.input-sources org.gnome.desktop.input-sources
   fi
 done
 
-### display scaling for a big screen, link manually if needed (replace DP-0 with a monitor from `xrandr --listmonitors`):
+### display scaling for a big screen, link manually if needed (set MAIN_DISPLAY in system/locals.sh, see `xrandr --listmonitors`):
 # mkdir -p ~/.config/autostart && ln -sf ~/dotfiles/system/autostart/scale-up.desktop ~/.config/autostart/scale-up.desktop

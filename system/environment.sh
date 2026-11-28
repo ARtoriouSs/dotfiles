@@ -42,3 +42,6 @@ eval "$(rbenv init -)" # rbenv
 export KIEX_HOME="$HOME/.kiex" # used inside "$KIEX_HOME/scripts/kiex", so needs to be set
 test -s "$KIEX_HOME/scripts/kiex"  && source "$KIEX_HOME/scripts/kiex" # kiex
 test -s "$HOME/.cargo/env"         && source "$HOME/.cargo/env"        # cargo
+
+# settings for this computer only (bin/create_dir_tree.sh creates it), last so it can override anything above
+test -s "$HOME/dotfiles/system/locals.sh" && source "$HOME/dotfiles/system/locals.sh"

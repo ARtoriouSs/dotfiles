@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Exec=xrandr --output DP-0 --scale 1.5x1.5
+Exec=sh -c '. "$HOME/dotfiles/system/locals.sh" 2>/dev/null; xrandr --output "${MAIN_DISPLAY:-DP-0}" --scale 1.5x1.5'
 X-GNOME-Autostart-enabled=true
 NoDisplay=false
 Hidden=false

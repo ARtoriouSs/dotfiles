@@ -233,6 +233,12 @@ else
   else
     fail "dir tree is not created"
   fi
+
+  if [ -f "$HOME/dotfiles/system/locals.sh" ]; then
+    ok "system/locals.sh created"
+  else
+    fail "system/locals.sh is not created, run bin/create_dir_tree.sh"
+  fi
 fi
 
 # return instead of exit when sourced, so the shell stays open

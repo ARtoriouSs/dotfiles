@@ -32,7 +32,7 @@ echo
 echo "1) Reboot"
 echo "2) Enable fractional scaling in GNOME on start up (if running on a huge screen):"
 echo 'Settings -> Startup Applications -> Add `xrandr --output DP-4 --scale 1.5x1.5` (replace DP-4 with your monitor listed in `xrandr --listmonitors`)'
-echo 'Or link dotfiles/system/autostart/scale-up.desktop to ~/.config/autostart (see configure_system.sh)'
+echo 'Or set MAIN_DISPLAY in dotfiles/system/locals.sh and link dotfiles/system/autostart/scale-up.desktop to ~/.config/autostart (see configure_system.sh)'
 echo "3) Bind rescale() and repeat() functions to shortcuts in Settings -> Keyboard -> Keyboard Shortcuts -> Custom Shortcuts (use original commands, not functions themselves)"
 echo "Newer Mint should have it in settings - Settings -> Display -> Settings -> Enable Fractional Scaling (experimental)"
 echo "4) Reboot again :)"
