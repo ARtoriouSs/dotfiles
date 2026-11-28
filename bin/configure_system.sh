@@ -39,7 +39,11 @@ if gsettings list-schemas | grep -x org.cinnamon.desktop.keybindings > /dev/null
   add_shortcut custom1 telegram telegram-desktop '<Primary><Alt>x'
   add_shortcut custom2 chrome google-chrome '<Primary><Alt>c'
   add_shortcut custom3 Insomnia insomnia '<Primary><Alt>i'
-  gsettings set org.cinnamon.desktop.keybindings custom-list "['custom0', 'custom1', 'custom2', 'custom3']"
+  # shortcuts run without a shell config, so helper functions need their files sourced
+  helpers='. ~/dotfiles/system/locals.sh; . ~/dotfiles/system/helpers.sh'
+  add_shortcut custom4 rescale "zsh -c '$helpers; rescale'" '<Primary><Alt>k'
+  add_shortcut custom5 repeat "zsh -c '$helpers; keyboard-repeat-reset'" '<Primary><Alt>bracketleft'
+  gsettings set org.cinnamon.desktop.keybindings custom-list "['custom0', 'custom1', 'custom2', 'custom3', 'custom4', 'custom5']"
 fi
 
 ### keyboard repeat delay and speed
